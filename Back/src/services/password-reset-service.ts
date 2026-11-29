@@ -226,7 +226,7 @@ export const resetUserPassword = async (
   const auditLog = buildAuditLogData({
     scope: AuditScope.SECURITY,
     action: "PASSWORD_RESET",
-    actor: { id: tokenRecord.userId },
+    actor: { id: tokenRecord.userId, email: user.email },
     entityType: "USER",
     entityId: tokenRecord.userId,
     request: auditContext.request,

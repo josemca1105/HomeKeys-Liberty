@@ -11,6 +11,9 @@ export interface AuthTokenPayload {
 export interface AuthSession extends AuthTokenPayload {
   token: string;
   mustChangePassword: boolean;
+  // Snapshotted from the database on every authenticated request: the audit
+  // log stores it so human actions never render as "Sistema".
+  email: string;
 }
 
 export interface LoginInput {

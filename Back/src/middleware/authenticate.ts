@@ -97,6 +97,7 @@ const createAuthenticate = (allowRevokedToken: boolean): RequestHandler => {
         role: user.role,
         token,
         mustChangePassword: user.mustChangePassword,
+        email: user.email,
       };
       next();
     } catch (error) {

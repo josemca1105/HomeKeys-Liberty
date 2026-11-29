@@ -69,6 +69,7 @@ describe("Audit log HTTP integration", { concurrency: false }, () => {
     assert.ok(successLog);
     assert.equal(successLog.actorId, 1);
     assert.equal(successLog.actorRole, Role.ADMIN);
+    assert.equal(successLog.actorEmail, "admin@example.com");
     assert.equal(successLog.scope, AuditScope.SECURITY);
     assert.equal(typeof successLog.requestId, "string");
 
@@ -125,6 +126,7 @@ describe("Audit log HTTP integration", { concurrency: false }, () => {
     );
     assert.ok(createdLog);
     assert.equal(createdLog.actorId, 1);
+    assert.equal(createdLog.actorEmail, "admin@example.com");
     assert.equal(createdLog.entityType, "USER");
     assert.equal(createdLog.entityId, targetUserId);
   });

@@ -23,6 +23,8 @@ export const getAuditActor = (
   return {
     id: session.userId,
     role: session.role,
-    email: email ?? undefined,
+    // The session snapshots the database email on every request so audit
+    // rows always identify the human behind the action.
+    email: email ?? session.email,
   };
 };

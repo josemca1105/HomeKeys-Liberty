@@ -90,6 +90,14 @@ describe('listado de auditoría', () => {
         entityId: 4,
         changes: null,
       }),
+      createTestAuditLog({
+        id: 3,
+        action: 'USER_UPDATED',
+        actorEmail: null,
+        entityType: 'PROPERTY',
+        entityId: 2,
+        changes: null,
+      }),
     ])
 
     renderApp(['/auditoria'])
@@ -113,12 +121,18 @@ describe('listado de auditoría', () => {
     expect(
       within(results).getByText('Intento de acceso fallido'),
     ).toBeInTheDocument()
-    expect(within(results).getByText('Negocio')).toBeInTheDocument()
+    expect(within(results).getAllByText('Negocio')).toHaveLength(2)
     expect(within(results).getByText('Seguridad')).toBeInTheDocument()
     expect(
       within(results).getByText('ana.torres@example.com'),
     ).toBeInTheDocument()
     expect(within(results).getByText('Sistema')).toBeInTheDocument()
+    expect(
+      within(results).getByText('Administrador #1'),
+    ).toBeInTheDocument()
+    expect(
+      within(results).getByText('Usuario actualizado'),
+    ).toBeInTheDocument()
 
     const propertyLink = within(results).getByRole('link', {
       name: 'Captación #1',
@@ -128,7 +142,7 @@ describe('listado de auditoría', () => {
       within(results).getByRole('link', { name: 'Usuario #4' }),
     ).toHaveAttribute('href', '/usuarios/4')
 
-    expect(screen.getByText('2 eventos encontrados')).toBeInTheDocument()
+    expect(screen.getByText('3 eventos encontrados')).toBeInTheDocument()
   })
 
   it('expande una fila y muestra los cambios y el contexto', async () => {
