@@ -71,6 +71,7 @@ export const findUserAuthorizationById = async (
   | Pick<
       User,
       | "id"
+      | "email"
       | "role"
       | "passwordChangedAt"
       | "mustChangePassword"
@@ -82,6 +83,7 @@ export const findUserAuthorizationById = async (
     where: { id: userId },
     select: {
       id: true,
+      email: true,
       role: true,
       passwordChangedAt: true,
       mustChangePassword: true,

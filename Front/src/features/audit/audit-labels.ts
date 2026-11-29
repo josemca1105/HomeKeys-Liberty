@@ -145,3 +145,24 @@ export function getAuditEntityRoute(
 
   return null
 }
+
+// Human actions must never read as "Sistema": prefer the recorded email, then
+// a role-qualified label for historical rows stored before emails were
+// captured, and only fall back to "Sistema" when no actor data exists.
+export function getAuditActorLabel(
+  log: Pick<AuditLog, 'actorEmail' | 'actorRole' | 'actorId'>,
+): string {
+  if (log.actorEmail) {
+    return log.actorEmail
+  }
+
+  if (log.actorRole) {
+    const roleLabel = USER_ROLE_LABELS[log.actorRole]
+
+    return log.actorId !== null && log.actorId !== undefined
+      ? `${roleLabel} #${log.actorId}`
+      : roleLabel
+  }
+
+  return 'Sistema'
+}

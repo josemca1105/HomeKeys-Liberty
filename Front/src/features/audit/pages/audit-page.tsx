@@ -28,6 +28,7 @@ import {
   formatAuditChangeValue,
   formatAuditTimestamp,
   getAuditActionLabel,
+  getAuditActorLabel,
   getAuditEntityRoute,
 } from '../audit-labels'
 import { useAuditLogsQuery } from '../audit-queries'
@@ -104,7 +105,7 @@ function AuditDetailsRow({ log }: { log: AuditLog }) {
   const contextRows: Array<{ label: string; value: string }> = [
     {
       label: 'Actor',
-      value: log.actorEmail ?? 'Sistema',
+      value: getAuditActorLabel(log),
     },
     {
       label: 'Rol del actor',
@@ -521,13 +522,9 @@ export function AuditPage() {
                                 </span>
                               </td>
                               <td className="px-4 py-3">
-                                {log.actorEmail ? (
-                                  <span className="break-all text-ink-muted">
-                                    {log.actorEmail}
-                                  </span>
-                                ) : (
-                                  <span className="text-ink-muted">Sistema</span>
-                                )}
+                                <span className="break-all text-ink-muted">
+                                  {getAuditActorLabel(log)}
+                                </span>
                               </td>
                               <td className="px-4 py-3">
                                 {entityRoute && log.entityType ? (
