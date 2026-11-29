@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 import type { ProxyOptions } from 'vite'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 const apiProxy: Record<string, ProxyOptions> = {
   '/api': {
@@ -39,6 +39,7 @@ export default defineConfig({
         url: 'http://localhost:5173/',
       },
     },
+    exclude: [...configDefaults.exclude, 'e2e/**'],
     setupFiles: ['./src/test/setup.ts'],
     css: true,
     clearMocks: true,
